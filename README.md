@@ -42,7 +42,7 @@ python val.py
 
 ### Quantitative Results
 
-Results on the **UFPR-ALPR test set**:
+Results on the **UFPR-ALPR dataset**:
 
 | Model | NMS-Free | mAP@50 | mAP@50–95 | Parameters | GFLOPs | Inference | Post-process |
 |---|:---:|---:|---:|---:|---:|---:|---:|

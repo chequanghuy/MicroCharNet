@@ -1,0 +1,32 @@
+# Ultralytics YOLO11 - Custom NMS-Free for Plate/Char Detection
+nc: 36 # số lượng lớp (ví dụ: character plate)
+scales:
+  # [depth, width, max_channels]
+  # Ở đây width=1.0 để giữ nguyên số channel như bảng bạn đưa ra (16, 32, 64, 128, 256)
+  n: [1.0, 1.0, 1024] 
+
+backbone:
+  # [from, repeats, module, args]
+  - [-1, 1, Conv, [16, 3, 2]]    # 0: 3x128x128 -> 16x64x64
+  - [-1, 1, Conv, [32, 3, 2]]    # 1: 16x64x64 -> 32x32x32
+  - [-1, 1, C3, [32]]            # 2: C3 32x32x32
+  - [-1, 1, Conv, [64, 3, 2]]    # 3: 32x32x32 -> 64x16x16
+  - [-1, 1, C3, [64]]            # 4: C3 64x16x16 (Sẽ dùng để concat ở layer 16)
+  - [-1, 1, Conv, [128, 3, 2]]   # 5: 64x16x16 -> 128x8x8
+  - [-1, 1, C3, [128]]           # 6: C3 128x8x8 (Sẽ dùng để concat ở layer 12)
+  - [-1, 1, Conv, [256, 3, 2]]   # 7: 128x8x8 -> 256x4x4
+  - [-1, 1, SPP, [256, [5, 9, 13]]] # 8: SPP 256x4x4
+  - [-1, 1, C3TR, [256]]         # 9: C3 với Transformer (C3TR) 256x4x4
+
+head:
+  - [-1, 1, Conv, [128, 1, 1]]   # 10: 256x4x4 -> 128x4x4
+  - [-1, 1, nn.Upsample, [None, 2, 'nearest']] # 11: 128x4x4 -> 128x8x8
+  - [[-1, 6], 1, Concat, [1]]    # 12: Concat layer 11 và layer 6 -> 256x8x8
+  - [-1, 1, C3, [128]]           # 13: 256x8x8 -> 128x8x8
+
+  - [-1, 1, Conv, [64, 1, 1]]    # 14: 128x8x8 -> 64x8x8
+  - [-1, 1, nn.Upsample, [None, 2, 'nearest']] # 15: 64x8x8 -> 64x16x16
+  - [[-1, 4], 1, Concat, [1]]    # 16: Concat layer 15 và layer 4 -> 128x16x16
+  - [-1, 1, C3, [64]]            # 17: 128x16x16 -> 64x16x16
+
+  - [[17], 1, Detect, [nc]]

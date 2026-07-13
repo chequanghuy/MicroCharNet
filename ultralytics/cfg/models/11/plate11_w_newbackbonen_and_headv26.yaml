@@ -1,0 +1,76 @@
+# Ultralytics YOLO11 - Custom NMS-Free for Plate/Char Detection
+
+
+# plate11_w_newbackbonen_and_headv26n summary: 90 layers, 352,808 parameters, 352,808 gradients, 5.1 GFLOPs
+# YOLO26n summary: 260 layers, 2,517,840 parameters, 2,517,840 gradients, 5.8 GFLOPs
+# YOLO12n summary: 272 layers, 2,575,068 parameters, 2,575,052 gradients, 6.5 GFLOPs
+# YOLO11n 182 layers, 2,596,860 parameters, 2,596,844 gradients, 6.5 GFLOPs
+# YOLOv10n summary: 224 layers, 2,721,080 parameters, 2,721,064 gradients, 8.5 GFLOPs
+# YOLOv9t summary: 544 layers, 2,012,428 parameters, 2,012,412 gradients, 7.9 GFLOPs
+# YOLOv8n summary: 130 layers, 3,017,868 parameters, 3,017,852 gradients, 8.2 GFLOPs
+
+nc: 36 
+end2end: True # whether to use end-to-end mode
+reg_max: 1 # DFL bins
+scales:
+  n: [0.50, 0.25, 1024] # Giữ nguyên hoặc giảm xuống 768 nếu muốn cực nhẹ
+
+backbone:
+  - [-1, 1, Conv, [64, 3, 2]]
+  - [-1, 1, Conv, [128, 3, 2]]
+  - [-1, 2, C2f, [256, True, 1, 0.25]]   # P3/8
+  - [-1, 1, Conv, [256, 3, 2]]          # P4/16
+  - [-1, 1, C2f, [256, True, 1, 0.25]]
+  - [-1, 1, CoordAtt, [256]]
+
+head:
+  - [-1, 1, nn.Upsample, [None, 2, "nearest"]]
+  - [[-1, 2], 1, Concat, [1]]           # fuse với P3/8
+  - [-1, 2, C3k2, [128, True]]
+  - [[-1], 1, Detect, [nc]]
+
+
+
+# backbone:
+#   - [-1, 1, Conv, [64, 3, 2]]    # P1/2
+#   - [-1, 1, Conv, [128, 3, 2]]   # P2/4
+#   - [-1, 2, C3k2, [256, False, 0.25]] # P3/8
+#   - [-1, 1, Conv, [256, 3, 2]]   # P4/16 (Giảm từ 512 xuống 256)
+#   - [-1, 2, C3k2, [256, False, 0.25]]      # Dùng BRA thay PSA cho nhẹ và tập trung ký tự
+#   - [-1, 1, SPPF, [256, 5]]      # Bắt buộc phải có để tăng trường thụ cảm
+#   - [-1, 1, CoordAtt, [256]]     # Định vị tọa độ cuối cùng
+#   - [-1, 1, SimAM, []]     # Định vị tọa độ cuối cùng
+
+# head:
+#   - [-1, 2, C3k2, [128, True]]   # Giảm channel ở head để tăng tốc độ
+#   - [[6], 1, Detect, [nc]]
+
+
+# backbone:
+#   - [-1, 1, Conv, [64, 3, 2]]    # P1/2
+#   - [-1, 1, Conv, [128, 3, 2]]   # P2/4
+#   - [-1, 2, C3k2, [256, False, 0.25]] # P3/8
+#   - [-1, 1, Conv, [256, 3, 2]]   # P4/16 (Giảm từ 512 xuống 256)
+#   - [-1, 2, C2f, [256]]      # Dùng BRA thay PSA cho nhẹ và tập trung ký tự
+#   - [-1, 1, SPPF, [256, 5]]      # Bắt buộc phải có để tăng trường thụ cảm
+#   - [-1, 1, CoordAtt, [256]]     # Định vị tọa độ cuối cùng
+
+# head:
+#   - [-1, 2, C3k2, [128, True]]   # Giảm channel ở head để tăng tốc độ
+#   - [[6], 1, Detect, [nc]]
+
+
+# backbone:
+#   - [-1, 1, Conv, [64, 3, 2]]
+#   - [-1, 1, Conv, [128, 3, 2]]
+#   - [-1, 2, C3k2, [256, False, 0.25]]
+#   - [-1, 1, Conv, [512, 3, 2]]
+#   - [-1, 2, C2PSA, [512]]
+#   - [-1, 1, SimAM, []]
+#   - [-1, 1, CoordAtt, [512]]
+
+
+# head:
+#   - [-1, 2, C3k2, [256, True]] 
+#   # - [-1, 1, CoordAtt, [256]]  
+#   - [[6], 1, Detect, [nc]]

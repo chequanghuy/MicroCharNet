@@ -19,7 +19,7 @@ Example structure:
 
 ```text
 datasets/
-└── UFPR-ALPR/
+└── character-UFPR-ALPR/
     ├── train/
     └── val/
     └── test/

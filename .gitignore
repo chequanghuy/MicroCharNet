@@ -25,17 +25,6 @@ logs/
 *.tflite
 *.rknn
 
-# Datasets
-datasets/
-data/
-images/
-labels/
-
-# Generated results
-results/
-outputs/
-predictions/
-crops/
 
 # Temporary files
 *.tmp

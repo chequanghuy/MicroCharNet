@@ -37,12 +37,11 @@ python train.py
 ### Evaluation
 
 ```bash
-python val.py
+python eval.py --checkpoint 'path_to_checkpoint.pt'
 ```
 
-### Quantitative Results
+### Results on the UFPR-ALPR dataset:
 
-Results on the **UFPR-ALPR dataset**:
 
 | Model | NMS-Free | mAP@50 | mAP@50–95 | Parameters | GFLOPs | Inference | Post-process |
 |---|:---:|---:|---:|---:|---:|---:|---:|
@@ -56,6 +55,15 @@ Results on the **UFPR-ALPR dataset**:
 | **MicroCharNet** | **Yes** | **0.85** | **0.51** | **0.08M** | **0.096** | **1.023 ms** | **0.021 ms** |
 
 
+<img width="819" height="421" alt="plate-Page-5" src="https://github.com/user-attachments/assets/2a2f9f49-e194-47cc-8036-c50ce265c41c" />
+
+### Demo
+This demo uses models trained on a synthetic dataset collected from multiple sources, with a particular focus on Vietnamese license plates.
+```bash
+python demo.py --plate_model weights/yolo26n_plate.pt --char_model weights/microcharnet.pt --image images/1.png
+python demo.py --plate_model weights/yolo26n_plate.pt --char_model weights/microcharnet.pt --image images/2.png
+python demo.py --plate_model weights/yolo26n_plate.pt --char_model weights/microcharnet.pt --image images/3.png
+```
 ## Citation
 
 ```

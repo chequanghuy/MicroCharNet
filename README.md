@@ -13,7 +13,17 @@ pip install ultralytics
 
 ### Dataset Preparation
 
-Prepare the UFPR-ALPR dataset in the format expected by the repository and update the dataset configuration file with the correct paths.
+Download the pre-cropped UFPR-ALPR dataset from [here](https://drive.google.com/file/d/1BjZyQgm5iBrnfFy6kB55xzIkpVHn9iVx/view?usp=sharing).
+
+Example structure:
+
+```text
+datasets/
+└── UFPR-ALPR/
+    ├── train/
+    └── val/
+    └── test/
+```
 
 
 ### Quantitative Results

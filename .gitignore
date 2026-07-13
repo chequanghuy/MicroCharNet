@@ -20,9 +20,6 @@ wandb/
 logs/
 
 # Model checkpoints
-*.pt
-*.pth
-*.onnx
 *.engine
 *.torchscript
 *.tflite

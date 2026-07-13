@@ -1,6 +1,6 @@
 # **MicroCharNet:** Less is More for License Plate Character Detection
 
-MicroCharNet is an ultra-lightweight object detector designed specifically for license plate character detection on resource-constrained and embedded devices. It combines a compact **C2f-based backbone**, **Coordinate Attention**, a lightweight **C3k2 neck**, and a **single-level anchor-free NMS-free detection head**.
+MicroCharNet is an ultra-lightweight object detector designed specifically for license plate character detection on resource-constrained and embedded devices. It combines a compact C2f-based backbone, Coordinate Attention, a lightweight C3k2 neck, and a single-level anchor-free NMS-free detection head.
 
 Despite having only **82.5K parameters** and requiring **0.096 GFLOPs**, MicroCharNet achieves competitive accuracy on the **UFPR-ALPR** dataset while outperforming several recent YOLO-based baselines in efficiency.
 

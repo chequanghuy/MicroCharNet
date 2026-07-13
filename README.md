@@ -26,6 +26,20 @@ datasets/
 ```
 
 
+
+
+### Training
+
+```bash
+python train.py
+```
+
+### Evaluation
+
+```bash
+python val.py
+```
+
 ### Quantitative Results
 
 Results on the **UFPR-ALPR test set**:
@@ -40,20 +54,6 @@ Results on the **UFPR-ALPR test set**:
 | YOLOv12 | No | 0.83 | 0.51 | 2.56M | 0.254 | 1.990 ms | 0.176 ms |
 | YOLO26 | Yes | 0.81 | 0.50 | 2.38M | 0.209 | 1.778 ms | 0.023 ms |
 | **MicroCharNet** | **Yes** | **0.85** | **0.51** | **0.08M** | **0.096** | **1.023 ms** | **0.021 ms** |
-
-### Training
-
-```bash
-python train.py
-```
-
-### Evaluation
-
-```bash
-python val.py
-```
-
-
 
 
 ## Citation

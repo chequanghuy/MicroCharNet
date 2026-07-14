@@ -40,10 +40,10 @@ python train.py
 python eval.py --checkpoint 'path_to_checkpoint.pt'
 ```
 
-### Results on the UFPR-ALPR dataset:
+### Results on the UFPR-ALPR dataset
 
 
-| Model | NMS-Free | mAP@50 | mAP@50–95 | Parameters | GFLOPs | Inference | Post-process |
+| Model | NMS-Free | mAP@50 | mAP@50–95 | Parameters | GFLOPs | Inference  | Post-process |
 |---|:---:|---:|---:|---:|---:|---:|---:|
 | CTM | No | 0.78 | 0.48 | 1.26M | 0.186 | 1.298 ms | 0.163 ms |
 | YOLOv8 | No | 0.77 | 0.48 | 3.01M | 0.325 | 1.465 ms | 0.171 ms |
